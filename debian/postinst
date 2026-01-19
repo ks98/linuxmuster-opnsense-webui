@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    install|configure)
+        # Update WebUI permissions and restart
+        python3 /usr/lib/linuxmuster-webui/etc/update_scripts/merge-permissions.py
+        /usr/sbin/sophomorix-ui
+        systemctl restart linuxmuster-webui
+
+        exit 0
+        ;;
+    upgrade|abort-upgrade)
+        echo "No work to do..."
+        exit 0
+        ;;
+
+    *)
+        echo "postinst called with unknown argument \`$1'" >&2
+        exit 0
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

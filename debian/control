@@ -1,0 +1,11 @@
+Source: linuxmuster-opnsense-webui
+Section: admin
+Priority: optional
+Maintainer: Kevin Stenzel <k.stenzel@fair-comp.de>
+Build-Depends: debhelper-compat (= 13), python3, python3-setuptools
+Standards-Version: 4.5.0
+
+Package: linuxmuster-opnsense-webui
+Architecture: all
+Depends: linuxmuster-webui7, linuxmuster-opnsense, ${misc:Depends}, ${python3:Depends}
+Description: Webui Integrationstools für linuxmuster.net und OPNsense

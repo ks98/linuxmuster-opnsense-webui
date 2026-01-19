@@ -1,0 +1,92 @@
+<!-- cp_sessions.html -->
+<div class="container-fluid">
+
+    <h2>OPNsense Captive Portal Sitzungen</h2>
+
+    <!-- Filter form -->
+    <form ng-submit="listSessions()" class="form-inline">
+
+      <!-- School is no longer entered manually; it is loaded in the controller -->
+
+      <div class="form-group">
+        <label>Suchbegriff:</label>
+        <input type="text" ng-model="search" class="form-control"
+               style="margin: 0 10px; width: 300px;" />
+      </div>
+      <div class="form-group">
+        <label>Zonen (kommasepariert):</label>
+        <input type="text" ng-model="zone" class="form-control"
+               style="margin: 0 10px;" />
+      </div>
+      <button type="submit" class="btn btn-primary">Sitzungen auflisten</button>
+    </form>
+
+    <hr />
+
+    <!-- Pagination controls -->
+    <div class="form-inline" style="margin-bottom:1em;">
+      <div class="form-group">
+        <label>Seite:</label>
+        <input type="number" ng-model="pagination.current"
+               ng-change="listSessions()"
+               class="form-control"
+               style="width:60px; margin:0 10px;"
+               min="1" />
+      </div>
+      <div class="form-group">
+        <label>Zeilen pro Seite:</label>
+        <input type="number" ng-model="pagination.rowCount"
+               ng-change="listSessions()"
+               class="form-control"
+               style="width:60px; margin:0 10px;"
+               min="-1" />
+      </div>
+      <button class="btn btn-default" ng-click="prevPage()"
+              ng-disabled="pagination.current <= 1">
+        « Zurück
+      </button>
+      <button class="btn btn-default" style="margin-left:5px;"
+              ng-click="nextPage()"
+              ng-disabled="pagination.current >= totalPages">
+        Weiter »
+      </button>
+      <span style="margin-left:10px;">
+        {{pagination.current}} / {{totalPages}} (Gesamt: {{total}})
+      </span>
+    </div>
+
+    <div>
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>SessionID</th>
+            <th>Benutzername</th>
+            <th>IP-Adresse</th>
+            <th>Zone</th>
+            <th>Startzeit</th>
+            <th>Aktionen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="s in sessions track by $index">
+            <td>{{ ($index + 1) + (pagination.current - 1) * pagination.rowCount }}</td>
+            <td>{{ s.sessionId }}</td>
+            <td>{{ s.userName }}</td>
+            <td>{{ s.ipAddress }}</td>
+            <td>{{ s.zoneid }}</td>
+            <td>{{ formatTimestamp(s.startTime) }}</td>
+            <td>
+              <button class="btn btn-danger btn-sm"
+                      ng-click="killSession(s.sessionId)">
+                Trennen
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr />
+
+</div>

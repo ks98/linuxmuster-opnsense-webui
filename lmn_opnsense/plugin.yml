@@ -1,0 +1,23 @@
+name: lmn_opnsense
+author: faircomp
+email: k.stenzel@fair-comp.de
+url: https://fair-comp.de
+version: '7.3.0'
+title: 'Lmn OPNsense'
+icon: question
+
+# This plugin depends on core and lmn_common
+dependencies:
+  - !PluginDependency { plugin_name: core }
+  - !PluginDependency { plugin_name: lmn_common }
+
+resources:
+  - 'resources/js/module.es'
+  - 'resources/js/routing.es'
+  - 'resources/js/controllers/index.controller.es'
+  - 'resources/partial/index.html'
+  - 'resources/js/controllers/cpsessions.controller.es'
+  - 'resources/partial/cp_sessions.html'
+  - 'resources/js/controllers/cpvouchers.controller.es'
+  - 'resources/partial/cp_vouchers.html'
+  - 'ng:lmn.opnsense'

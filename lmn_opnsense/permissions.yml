@@ -1,0 +1,39 @@
+globaladministrator:
+    - 'sidebar:view:/view/lmn/opnsense/cp_sessions: true'
+    - 'sidebar:view:/view/lmn/opnsense/vouchers: true'
+    - 'lm:opnsense:cp-list-sessions: true'
+    - 'lm:opnsense:cp-kill-session: true'
+    - 'lm:opnsense:cp-kill-user: true'
+    - 'lm:opnsense:cp-list-vouchers: true'
+    - 'lm:opnsense:cp-create-vouchers: true'
+    - 'lm:opnsense:cp-voucher-drop: true'
+
+schooladministrator:
+    - 'sidebar:view:/view/lmn/opnsense/cp_sessions: true'
+    - 'sidebar:view:/view/lmn/opnsense/vouchers: true'
+    - 'lm:opnsense:cp-list-sessions: true'
+    - 'lm:opnsense:cp-kill-session: true'
+    - 'lm:opnsense:cp-kill-user: true'
+    - 'lm:opnsense:cp-list-vouchers: true'
+    - 'lm:opnsense:cp-create-vouchers: true'
+    - 'lm:opnsense:cp-voucher-drop: true'
+
+teacher:
+    - 'sidebar:view:/view/lmn/opnsense/cp_sessions: false'
+    - 'sidebar:view:/view/lmn/opnsense/vouchers: true'
+    - 'lm:opnsense:cp-list-sessions: false'
+    - 'lm:opnsense:cp-kill-session: false'
+    - 'lm:opnsense:cp-kill-user: false'
+    - 'lm:opnsense:cp-list-vouchers: true'
+    - 'lm:opnsense:cp-create-vouchers: true'
+    - 'lm:opnsense:cp-voucher-drop: true'
+
+student:
+    - 'sidebar:view:/view/lmn/opnsense/cp_sessions: false'
+    - 'sidebar:view:/view/lmn/opnsense/vouchers: false'
+    - 'lm:opnsense:cp-list-sessions: false'
+    - 'lm:opnsense:cp-kill-session: false'
+    - 'lm:opnsense:cp-kill-user: false'
+    - 'lm:opnsense:cp-list-vouchers: false'
+    - 'lm:opnsense:cp-create-vouchers: false'
+    - 'lm:opnsense:cp-voucher-drop: false'

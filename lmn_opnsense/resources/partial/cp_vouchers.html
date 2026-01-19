@@ -1,0 +1,122 @@
+<!-- cp_vouchers.html -->
+<div class="container-fluid">
+    <h2>WLAN-Vouchers</h2>
+
+    <p>
+      Generiere zeitlich begrenzte Zugangscodes, die Gästen oder Benutzern
+      einen kontrollierten und sicheren WLAN-Zugang ermöglichen.
+    </p>
+
+    <hr />
+
+    <!-- Form for creating new vouchers -->
+    <h4>Vouchers generieren</h4>
+    <form class="form-inline" ng-submit="createVouchers()">
+      <!-- Number of vouchers -->
+      <div class="form-group" style="margin-right:15px;">
+        <label>Anzahl:</label>
+        <input type="number" ng-model="voucher.count"
+               class="form-control"
+               style="width:80px; margin-left:5px;" />
+      </div>
+
+      <!-- Validity: number + dropdown -->
+      <div class="form-group" style="margin-right:15px;">
+        <label>Gültigkeit:</label>
+        <input type="number" ng-model="voucher.validityValue"
+               class="form-control"
+               style="width:80px; margin-left:5px;" />
+        <select ng-model="voucher.validityUnit"
+                ng-options="u.value as u.label for u in timeUnits"
+                class="form-control" style="margin-left:5px;">
+        </select>
+      </div>
+
+      <!-- Expiry: number + dropdown -->
+      <div class="form-group" style="margin-right:15px;">
+        <label>Ablauf:</label>
+        <input type="number" ng-model="voucher.expiryValue"
+               class="form-control"
+               style="width:80px; margin-left:5px;" />
+        <select ng-model="voucher.expiryUnit"
+                ng-options="u.value as u.label for u in timeUnits"
+                class="form-control" style="margin-left:5px;">
+        </select>
+        <span class="help-block" style="display:inline; margin-left:10px;">
+          (0 => nie)
+        </span>
+      </div>
+
+      <!-- Submit button -->
+      <div class="form-group" style="margin-top:15px;">
+        <button type="submit" class="btn btn-primary">Generieren</button>
+      </div>
+    </form>
+
+    <hr />
+
+    <!-- Newly created vouchers + CSV download -->
+    <div ng-if="createdVouchers.length > 0">
+      <h4>Gerade erstellte Vouchers</h4>
+      <p>
+        <button class="btn btn-primary" ng-click="downloadCSV()">
+          CSV herunterladen
+        </button>
+      </p>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Benutzername</th>
+            <th>Passwort</th>
+            <th>Gültigkeit</th>
+            <th>Ablauf</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="v in createdVouchers track by $index">
+            <td>{{$index + 1}}</td>
+            <td>{{v.username}}</td>
+            <td>{{v.password}}</td>
+            <td>{{ toHumanTime(v.validity) }}</td>
+            <td>{{ formatTimestamp(v.expirytime) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- List of existing vouchers -->
+    <h4>Bereits vorhandene Vouchers</h4>
+
+    <div>
+      <button class="btn btn-danger" ng-click="dropGroup()">
+        Alle deine Vouchers löschen
+      </button>
+    </div>
+
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Benutzername</th>
+          <th>Status</th>
+          <th>Aktionen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="v in vouchers track by $index">
+          <td>{{$index + 1}}</td>
+          <td>{{v.username}}</td>
+          <td>{{v.state}}</td>
+          <td>
+            <!-- Set voucher as expired (if not already) -->
+            <button class="btn btn-warning btn-sm" ng-click="expireVoucher(v.username)"
+                    ng-disabled="v.state === 'expired'">
+              Ablaufen lassen
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+</div>
